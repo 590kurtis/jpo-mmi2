@@ -22,6 +22,23 @@ public class QuestionnaireControleur {
         return service.lister();
     }
 
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public QuestionVue creer(@Valid @RequestBody QuestionSaisie saisie) {
+        return service.creer(saisie);
+    }
+
+    @PutMapping("/{id}")
+    public QuestionVue modifier(@PathVariable("id") Long id, @Valid @RequestBody QuestionSaisie saisie) {
+        return service.modifier(id, saisie);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void supprimer(@PathVariable("id") Long id) {
+        service.supprimer(id);
+    }
+
     @PostMapping("/reponses")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void repondre(@Valid @RequestBody ReponsesSaisie saisie, Principal moi) {

@@ -2,6 +2,7 @@ package fr.mmi.jpo.modele;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import org.hibernate.annotations.ColumnDefault;
 
 /** Personne inscrite à la JPO. */
 @Entity
@@ -29,6 +30,11 @@ public class Participant {
 
     @Column(nullable = false, length = 40)
     private String transport;
+
+    /** Inscription validée par l'administrateur. */
+    @ColumnDefault("false")
+    @Column(nullable = false)
+    private boolean confirme;
 
     /** Coché par l'administrateur le jour J. */
     @Column(nullable = false)
@@ -61,6 +67,9 @@ public class Participant {
 
     public String getTransport() { return transport; }
     public void setTransport(String transport) { this.transport = transport; }
+
+    public boolean isConfirme() { return confirme; }
+    public void setConfirme(boolean confirme) { this.confirme = confirme; }
 
     public boolean isPresent() { return present; }
     public void setPresent(boolean present) { this.present = present; }

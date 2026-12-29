@@ -16,13 +16,16 @@ public class EvenementService {
     private final InscriptionDepot inscriptions;
     private final CommentaireDepot commentaires;
     private final ParticipantService participants;
+    private final OuvertureService ouverture;
 
     public EvenementService(EvenementDepot evenements, InscriptionDepot inscriptions,
-                            CommentaireDepot commentaires, ParticipantService participants) {
+                            CommentaireDepot commentaires, ParticipantService participants,
+                            OuvertureService ouverture) {
         this.evenements = evenements;
         this.inscriptions = inscriptions;
         this.commentaires = commentaires;
         this.participants = participants;
+        this.ouverture = ouverture;
     }
 
     @Transactional(readOnly = true)
@@ -56,8 +59,8 @@ public class EvenementService {
 
     /** Ajoute une étape si elle n'est pas déjà choisie, s'il reste des places et si l'horaire est libre. */
     public void ajouterEtape(String username, Long evenementId) {
+        Evenement e = evenements.verrouiller(evenementId).orElseThrow(() -> ErreurMetier.introuvable("Événement"));
         Participant p = participants.parUsername(username);
-        Evenement e = trouver(evenementId);
         if (inscriptions.existsByParticipantIdAndEvenementId(p.getId(), evenementId)) {
             return;
         }
@@ -85,13 +88,23 @@ public class EvenementService {
 
     @Transactional(readOnly = true)
     public List<CommentaireVue> commentaires(Long evenementId) {
+        trouver(evenementId); // 404 si l'événement n'existe pas
         return commentaires.findByEvenementIdOrderByDateDesc(evenementId).stream().map(CommentaireVue::de).toList();
     }
 
+    /** Un seul avis par personne et par événement, une fois l'événement commencé. */
     public CommentaireVue commenter(String username, Long evenementId, CommentaireSaisie saisie) {
+        Participant p = participants.parUsername(username);
+        Evenement e = trouver(evenementId);
+        if (!ouverture.estOuvert(e.getDebut())) {
+            throw new ErreurMetier(HttpStatus.CONFLICT, "Les avis ouvriront au début de l'événement");
+        }
+        if (commentaires.existsByParticipantIdAndEvenementId(p.getId(), evenementId)) {
+            throw new ErreurMetier(HttpStatus.CONFLICT, "Vous avez déjà donné votre avis sur cet événement");
+        }
         Commentaire c = new Commentaire();
-        c.setParticipant(participants.parUsername(username));
-        c.setEvenement(trouver(evenementId));
+        c.setParticipant(p);
+        c.setEvenement(e);
         c.setTexte(saisie.texte().trim());
         c.setNote(saisie.note());
         return CommentaireVue.de(commentaires.save(c));
@@ -123,6 +136,6 @@ public class EvenementService {
     private EvenementVue vue(Evenement e) {
         long restantes = Math.max(0, e.getPlaces() - inscriptions.countByEvenementId(e.getId()));
         return new EvenementVue(e.getId(), e.getTitre(), e.getDescription(), e.getLieu(),
-                e.getDebut(), e.getFin(), e.getPlaces(), restantes);
+                e.getDebut(), e.getFin(), e.getPlaces(), restantes, ouverture.estOuvert(e.getDebut()));
     }
 }

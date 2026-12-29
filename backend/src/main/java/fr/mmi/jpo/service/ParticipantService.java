@@ -76,8 +76,14 @@ public class ParticipantService {
         p.setTypeBac(saisie.typeBac());
         p.setDistanceKm(saisie.distanceKm());
         p.setTransport(saisie.transport());
+        p.setConfirme(saisie.confirme());
         p.setPresent(saisie.present());
         return ParticipantVue.de(p);
+    }
+
+    /** Valide d'un coup toutes les inscriptions en attente. */
+    public void confirmerTous() {
+        participants.findAll().forEach(p -> p.setConfirme(true));
     }
 
     /** Efface le participant et toutes ses données (droit à l'effacement du RGPD). */

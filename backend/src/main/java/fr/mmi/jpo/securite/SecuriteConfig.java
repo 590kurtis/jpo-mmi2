@@ -39,13 +39,13 @@ public class SecuriteConfig {
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 // Lecture publique
                 .requestMatchers(HttpMethod.GET, "/api/evenements/**", "/api/ressources",
-                        "/api/questions", "/api/auth/moi").permitAll()
+                        "/api/questions", "/api/annonces", "/api/auth/moi").permitAll()
                 .requestMatchers("/api/auth/connexion", "/api/auth/inscription").permitAll()
                 // Visiteur connecté
                 .requestMatchers(HttpMethod.POST, "/api/evenements/*/commentaires").hasRole("VISITEUR")
                 .requestMatchers("/api/itineraire/**", "/api/questions/reponses", "/api/auth/compte").hasRole("VISITEUR")
                 // Créer, modifier, supprimer : administrateur
-                .requestMatchers("/api/evenements/**", "/api/ressources/**").hasRole("ADMIN")
+                .requestMatchers("/api/evenements/**", "/api/ressources/**", "/api/questions/**", "/api/annonces/**").hasRole("ADMIN")
                 .requestMatchers("/api/**").authenticated()
                 // Fichiers du site React
                 .anyRequest().permitAll())

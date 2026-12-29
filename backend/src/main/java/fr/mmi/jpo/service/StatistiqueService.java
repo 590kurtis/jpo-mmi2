@@ -34,6 +34,7 @@ public class StatistiqueService {
 
     public Statistiques calculer() {
         List<Participant> tous = participants.findAll();
+        long confirmes = tous.stream().filter(Participant::isConfirme).count();
         long presents = tous.stream().filter(Participant::isPresent).count();
         double note = commentaires.findAll().stream().mapToInt(Commentaire::getNote).average().orElse(0);
 
@@ -45,7 +46,7 @@ public class StatistiqueService {
                         .map(c -> new Ligne(c.getLibelle(), reponses.countByChoixId(c.getId()))).toList()))
                 .toList();
 
-        return new Statistiques(tous.size(), presents, note,
+        return new Statistiques(tous.size(), confirmes, presents, note,
                 compter(tous, Participant::getTransport),
                 compter(tous, Participant::getTypeBac),
                 compter(tous, p -> tranche(p.getDistanceKm())),

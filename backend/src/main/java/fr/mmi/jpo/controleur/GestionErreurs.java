@@ -6,10 +6,12 @@ import java.util.stream.Collectors;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 /** Transforme les erreurs en réponses JSON { "message": "..." } que le front affiche. */
 @RestControllerAdvice
@@ -32,6 +34,12 @@ public class GestionErreurs {
                 .map(f -> f.getField() + " : " + f.getDefaultMessage())
                 .collect(Collectors.joining(", "));
         return reponse(HttpStatus.BAD_REQUEST, details);
+    }
+
+    /** Requête illisible : JSON mal écrit, ou texte à la place d'un nombre. */
+    @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})
+    public ResponseEntity<Map<String, String>> illisible(Exception e) {
+        return reponse(HttpStatus.BAD_REQUEST, "Requête invalide");
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)

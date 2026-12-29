@@ -11,6 +11,16 @@
 /*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+DROP TABLE IF EXISTS `annonces`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `annonces` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `date_annonce` datetime(6) NOT NULL,
+  `texte` varchar(250) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+/*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `choix`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -73,6 +83,7 @@ DROP TABLE IF EXISTS `participants`;
 /*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `participants` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `confirme` bit(1) NOT NULL DEFAULT b'0',
   `date_inscription` datetime(6) NOT NULL,
   `distance_km` int(11) NOT NULL,
   `email` varchar(150) NOT NULL,
@@ -163,6 +174,10 @@ INSERT INTO `evenements` (`id`, `debut`, `description`, `fin`, `lieu`, `places`,
 (3,'2027-01-30 11:30:00.000000','Plateau, régie et montage.','2027-01-30 12:00:00.000000','Studio',15,'Visite du studio audiovisuel'),
 (4,'2027-01-30 14:00:00.000000','De l\'idée à l\'affiche, en une heure.','2027-01-30 15:00:00.000000','Salle de création',20,'Atelier création graphique'),
 (5,'2027-01-30 15:30:00.000000','Posez toutes vos questions sur la vie en MMI.','2027-01-30 16:30:00.000000','Hall',50,'Rencontre avec les étudiants');
+
+INSERT INTO `ressources` (`id`, `titre`, `type_ressource`, `url`) VALUES (1,'Brochure du BUT MMI (PDF)','Brochure','https://iut.univ-gustave-eiffel.fr/fileadmin/redaction/IUT/BUT_MMI.pdf'),
+(2,'Une journée à l\'université en caméra embarquée','Vidéo','https://www.youtube.com/watch?v=FvcgVFvmEko'),
+(3,'La JPO sur le site de l\'université','Autre','https://www.univ-gustave-eiffel.fr/la-formation/jpo');
 
 INSERT INTO `questions` (`id`, `intitule`) VALUES (1,'Comment avez-vous connu la JPO ?'),
 (2,'La visite vous a-t-elle été utile ?'),

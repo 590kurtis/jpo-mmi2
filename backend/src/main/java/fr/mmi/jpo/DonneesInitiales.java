@@ -12,7 +12,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
-/** Au premier démarrage : crée le compte administrateur et des événements d'exemple. */
+/** Au premier démarrage : crée le compte administrateur, des ressources et des événements d'exemple. */
 @Component
 public class DonneesInitiales implements CommandLineRunner {
     private static final Logger log = LoggerFactory.getLogger(DonneesInitiales.class);
@@ -20,17 +20,20 @@ public class DonneesInitiales implements CommandLineRunner {
     private final UtilisateurDepot utilisateurs;
     private final EvenementDepot evenements;
     private final QuestionDepot questions;
+    private final RessourceDepot ressources;
     private final PasswordEncoder encodeur;
     private final String motDePasseAdmin;
     private final LocalDate dateJpo;
 
     public DonneesInitiales(UtilisateurDepot utilisateurs, EvenementDepot evenements, QuestionDepot questions,
+                            RessourceDepot ressources,
                             PasswordEncoder encodeur,
                             @Value("${jpo.admin.mot-de-passe:}") String motDePasseAdmin,
                             @Value("${jpo.date}") String dateJpo) {
         this.utilisateurs = utilisateurs;
         this.evenements = evenements;
         this.questions = questions;
+        this.ressources = ressources;
         this.encodeur = encodeur;
         this.motDePasseAdmin = motDePasseAdmin;
         this.dateJpo = LocalDate.parse(dateJpo);
@@ -47,6 +50,11 @@ public class DonneesInitiales implements CommandLineRunner {
             evenement("Visite du studio audiovisuel", "Plateau, régie et montage.", "Studio", 11, 30, 30, 15);
             evenement("Atelier création graphique", "De l'idée à l'affiche, en une heure.", "Salle de création", 14, 0, 60, 20);
             evenement("Rencontre avec les étudiants", "Posez toutes vos questions sur la vie en MMI.", "Hall", 15, 30, 60, 50);
+        }
+        if (ressources.count() == 0) {
+            ressource("Brochure du BUT MMI (PDF)", "Brochure", "https://iut.univ-gustave-eiffel.fr/fileadmin/redaction/IUT/BUT_MMI.pdf");
+            ressource("Une journée à l'université en caméra embarquée", "Vidéo", "https://www.youtube.com/watch?v=FvcgVFvmEko");
+            ressource("La JPO sur le site de l'université", "Autre", "https://www.univ-gustave-eiffel.fr/la-formation/jpo");
         }
         if (questions.count() == 0) {
             question("Comment avez-vous connu la JPO ?", "Parcoursup", "Lycée ou salon", "Réseaux sociaux", "Bouche-à-oreille");
@@ -78,6 +86,14 @@ public class DonneesInitiales implements CommandLineRunner {
         e.setFin(debut.plusMinutes(duree));
         e.setPlaces(places);
         evenements.save(e);
+    }
+
+    private void ressource(String titre, String type, String url) {
+        Ressource r = new Ressource();
+        r.setTitre(titre);
+        r.setType(type);
+        r.setUrl(url);
+        ressources.save(r);
     }
 
     private void question(String intitule, String... libelles) {

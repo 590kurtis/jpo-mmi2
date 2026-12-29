@@ -6,6 +6,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 import fr.mmi.jpo.depot.EvenementDepot;
+import fr.mmi.jpo.modele.Evenement;
+import java.time.LocalDateTime;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -25,6 +27,8 @@ class JpoApplicationTests {
     private static final String LEA = """
             {"nom":"Martin","prenom":"Léa","email":"%s","motDePasse":"%s",
              "typeBac":"Général","distanceKm":12,"transport":"Train"}""";
+
+    private static final String AVIS = "{\"texte\":\"Très clair\",\"note\":5}";
 
     private void inscrire(String email, String mdp, int statutAttendu) throws Exception {
         mvc.perform(post("/api/auth/inscription").with(csrf())
@@ -78,5 +82,51 @@ class JpoApplicationTests {
     void uneModificationSansJetonCsrfEstRefusee() throws Exception {
         mvc.perform(post("/api/evenements").with(user("admin").roles("ADMIN"))
                 .contentType(MediaType.APPLICATION_JSON).content("{}")).andExpect(status().isForbidden());
+    }
+
+    @Test
+    void lesEssaisDeMotDePasseSontLimites() throws Exception {
+        String corps = "{\"username\":\"inconnu\",\"motDePasse\":\"faux\"}";
+        for (int i = 0; i < 5; i++) {
+            mvc.perform(post("/api/auth/connexion").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                    .content(corps)).andExpect(status().isUnauthorized());
+        }
+        mvc.perform(post("/api/auth/connexion").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                .content(corps)).andExpect(status().isTooManyRequests());
+    }
+
+    @Test
+    void lesAvisEtLeQuestionnaireSontFermesAvantLaJpo() throws Exception {
+        inscrire("lea@exemple.fr", "motdepasse1", 201);
+        var lea = user("lea@exemple.fr").roles("VISITEUR");
+        Evenement e = evenements.findAllByOrderByDebutAsc().get(0);
+        e.setDebut(LocalDateTime.now().plusDays(10));
+        e.setFin(LocalDateTime.now().plusDays(11));
+        evenements.findAll().stream().filter(x -> x != e).forEach(x -> x.setDebut(LocalDateTime.now().plusDays(20)));
+        mvc.perform(post("/api/evenements/" + e.getId() + "/commentaires").with(lea).with(csrf())
+                .contentType(MediaType.APPLICATION_JSON).content(AVIS)).andExpect(status().isConflict());
+        mvc.perform(post("/api/questions/reponses").with(lea).with(csrf())
+                .contentType(MediaType.APPLICATION_JSON).content("{\"reponses\":{\"1\":1}}")).andExpect(status().isConflict());
+    }
+
+    @Test
+    void unSeulAvisParEvenement() throws Exception {
+        inscrire("lea@exemple.fr", "motdepasse1", 201);
+        var lea = user("lea@exemple.fr").roles("VISITEUR");
+        Evenement e = evenements.findAllByOrderByDebutAsc().get(0);
+        e.setDebut(LocalDateTime.now().minusDays(1)); // l'événement a déjà eu lieu
+        String route = "/api/evenements/" + e.getId() + "/commentaires";
+        mvc.perform(post(route).with(lea).with(csrf()).contentType(MediaType.APPLICATION_JSON).content(AVIS)).andExpect(status().isCreated());
+        mvc.perform(post(route).with(lea).with(csrf()).contentType(MediaType.APPLICATION_JSON).content(AVIS)).andExpect(status().isConflict());
+    }
+
+    @Test
+    void seulLAdministrateurPublieUneAnnonce() throws Exception {
+        String annonce = "{\"texte\":\"Atelier déplacé en salle 12\"}";
+        mvc.perform(post("/api/annonces").with(user("x").roles("VISITEUR")).with(csrf())
+                .contentType(MediaType.APPLICATION_JSON).content(annonce)).andExpect(status().isForbidden());
+        mvc.perform(post("/api/annonces").with(user("admin").roles("ADMIN")).with(csrf())
+                .contentType(MediaType.APPLICATION_JSON).content(annonce)).andExpect(status().isCreated());
+        mvc.perform(get("/api/annonces")).andExpect(jsonPath("$[0].texte").value("Atelier déplacé en salle 12"));
     }
 }
