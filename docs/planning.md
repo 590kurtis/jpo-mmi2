@@ -14,7 +14,7 @@
 | Modélisation, textures et lumière (3D) | fait, d'après l'équipe | à compléter |
 | Export WebGL et intégration au site | à faire | à compléter |
 | Contenu définitif : ateliers, horaires, salles | à faire | à compléter |
-| Hébergement et QR code | à faire | à compléter |
+| Hébergement et QR code | configuration prête (Render et Aiven), mise en ligne à faire | à compléter |
 | Tests sur ordinateur et téléphone | site testé, à refaire avec la 3D | à compléter |
 | Soutenance | support à relire et à répéter | à compléter |
 

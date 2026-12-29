@@ -54,7 +54,7 @@ flowchart LR
     R[Services : règles métier]
     M[Modèle : entités et dépôts]
   end
-  B[(MySQL)]
+  B[(MySQL ou PostgreSQL)]
   V -->|JSON, API REST| S --> C --> R --> M --> B
   V --- U
 ```

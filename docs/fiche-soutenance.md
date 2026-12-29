@@ -33,6 +33,9 @@ Trois étapes dans `AuthControleur.ouvrirSession` : vérifier le mot de passe, l
 **Comment les mots de passe sont-ils protégés ?**
 BCrypt n'enregistre qu'une empreinte. On compare des empreintes, on ne peut pas retrouver le mot de passe.
 
+**Pourquoi MySQL sur le PC et PostgreSQL en ligne ?**
+Les deux sont des bases relationnelles. Hibernate crée les tables et adapte les requêtes, donc aucune ligne de Java ne change : seul le profil (`application-mysql.properties` ou `application-postgres.properties`) est différent. PostgreSQL était disponible gratuitement chez l'hébergeur.
+
 **Pourquoi des DTO plutôt que les entités ?**
 Pour choisir ce qui sort du serveur. Le mot de passe, même chiffré, n'est jamais envoyé.
 

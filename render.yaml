@@ -1,0 +1,28 @@
+# Mise en ligne sur Render : New > Blueprint, puis choisir ce dépôt.
+# Render demande les valeurs marquées "sync: false" ; elles ne sont jamais écrites dans Git.
+services:
+  - type: web
+    name: jpo-mmi
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: postgres
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_NAME
+        value: defaultdb
+      - key: DB_USER
+        value: avnadmin
+      - key: DB_PASSWORD
+        sync: false
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: MODE_DEMO
+        value: "true"

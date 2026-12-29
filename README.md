@@ -4,7 +4,7 @@ Application web de gestion de la journée portes ouvertes du département MMI (S
 
 - `frontend/` : interface React (Vite)
 - `backend/` : API Spring Boot (Java 17 ou plus)
-- `database/jpo.sql` : base MySQL
+- `database/jpo.sql` : base MySQL (la version en ligne utilise PostgreSQL, avec les mêmes tables)
 - `docs/` : [architecture](docs/architecture.md), [carte mentale](docs/carte-mentale.svg), [diagramme de classes](docs/diagramme-de-classes.md), [planche des écrans](docs/planche-ecrans.pdf), [planning](docs/planning.md), [fiche de soutenance](docs/fiche-soutenance.md)
 
 **Équipe :** Thomas Savourin et Dylan Choudjay (3D, maquette, développement)
@@ -60,7 +60,7 @@ Créer une base `jpo` et importer `database/jpo.sql` (ou laisser Hibernate crée
 
 ## Mettre en ligne
 
-Le `Dockerfile` produit une seule application contenant le front et le back. Utiliser une base MySQL hébergée : le disque des hébergeurs gratuits est souvent effacé à chaque redémarrage.
+Suivre [le guide de mise en ligne](docs/mise-en-ligne.md) : site sur Render (`render.yaml` et `Dockerfile`), données dans une base PostgreSQL chez Aiven.
 
 La page `#/qr-code` génère ensuite le QR code de l'adresse du site.
 
