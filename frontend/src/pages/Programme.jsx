@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { api } from '../api.js'
 import { Champ, heure, jour, lireFormulaire, Message, useDonnees } from '../outils.jsx'
 import { useSession } from '../session.jsx'
 
-function Avis({ evenementId }) {
+function Avis({ evenementId, ouverts }) {
   const { utilisateur } = useSession()
   const { donnees: avis, erreur, recharger } = useDonnees(`/evenements/${evenementId}/commentaires`)
   const [probleme, setProbleme] = useState('')
@@ -34,7 +34,8 @@ function Avis({ evenementId }) {
           {utilisateur?.role === 'ADMIN' && <button className="lien" onClick={() => supprimer(a.id)}>Supprimer</button>}
         </p>
       ))}
-      {utilisateur?.role === 'VISITEUR' && (
+      {utilisateur?.role === 'VISITEUR' && !ouverts && <p>Vous pourrez donner votre avis dès le début de l'événement.</p>}
+      {utilisateur?.role === 'VISITEUR' && ouverts && (
         <form onSubmit={envoyer}>
           <Champ label="Votre avis" name="texte" type="textarea" required maxLength={500} rows={2} />
           <Champ label="Note sur 5" name="note" type="number" min={1} max={5} defaultValue={5} required />
@@ -47,10 +48,11 @@ function Avis({ evenementId }) {
 
 export default function Programme() {
   const { utilisateur } = useSession()
-  const { donnees: evenements, erreur, recharger } = useDonnees('/evenements')
+  const { donnees: evenements, erreur, recharger } = useDonnees('/evenements', 15) // places restantes en direct
   const [choisis, setChoisis] = useState([]) // ids des événements de l'itinéraire
   const [ouvert, setOuvert] = useState(null)
   const [probleme, setProbleme] = useState({}) // { id, texte }
+  const bienvenue = useLocation().state?.bienvenue // on arrive de la page d'inscription
   const visiteur = utilisateur?.role === 'VISITEUR'
 
   useEffect(() => {
@@ -77,7 +79,7 @@ export default function Programme() {
       <h1>Programme</h1>
       {evenements?.[0] && <p className="chapo">{jour(evenements[0].debut)}</p>}
       {!utilisateur && <p><Link to="/inscription">Inscrivez-vous</Link> pour réserver vos places et composer votre itinéraire.</p>}
-      <Message erreur={erreur} />
+      <Message erreur={erreur} succes={bienvenue && visiteur && `Merci ${utilisateur.prenom}, votre inscription est enregistrée. Choisissez maintenant vos étapes.`} />
       <div className="evenements">
         {evenements?.map((e) => {
           const choisi = choisis.includes(e.id)
@@ -99,7 +101,7 @@ export default function Programme() {
                   </button>
                 </div>
                 {probleme.id === e.id && <Message erreur={probleme.texte} />}
-                {ouvert === e.id && <Avis evenementId={e.id} />}
+                {ouvert === e.id && <Avis evenementId={e.id} ouverts={e.avisOuverts} />}
               </div>
             </article>
           )

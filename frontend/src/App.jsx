@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { useSession } from './session.jsx'
+import { useDonnees } from './outils.jsx'
 import Accueil from './pages/Accueil.jsx'
 import Formation from './pages/Formation.jsx'
 import Programme from './pages/Programme.jsx'
@@ -18,15 +19,52 @@ function Reserve({ role, children }) {
   const { pathname } = useLocation()
   if (!pret) return null
   if (!utilisateur) return <Navigate to="/connexion" state={{ retour: pathname }} replace />
-  if (utilisateur.role !== role) return <Navigate to="/" replace />
+  if (utilisateur.role !== role) {
+    return (
+      <section className="page">
+        <h1>Page réservée</h1>
+        <p>{role === 'VISITEUR' ? "Cette page est destinée aux visiteurs inscrits. Vous êtes connecté en tant qu'administrateur." : "Cette page est destinée à l'administrateur."}</p>
+        <Link to={role === 'VISITEUR' ? '/admin' : '/'}>{role === 'VISITEUR' ? "Aller à l'administration" : "Revenir à l'accueil"}</Link>
+      </section>
+    )
+  }
   return children
+}
+
+// Nom de chaque page : sert au titre de l'onglet et au fil d'Ariane.
+const PAGES = {
+  '/formation': 'Formation',
+  '/programme': 'Programme',
+  '/visite': 'Visite 3D',
+  '/itineraire': 'Mon itinéraire',
+  '/avis': 'Mon avis',
+  '/connexion': 'Se connecter',
+  '/inscription': "S'inscrire",
+  '/qr-code': 'QR code',
+  '/donnees': 'Vos données',
+  '/admin': 'Administration',
+}
+
+/** Dernière annonce de l'administrateur, relue toutes les 15 secondes. */
+function Annonce() {
+  const { donnees: annonces } = useDonnees('/annonces', 15)
+  return (
+    <div role="status">
+      {annonces?.[0] && <p className="annonce"><strong>En direct</strong> {annonces[0].texte}</p>}
+    </div>
+  )
 }
 
 export default function App() {
   const { utilisateur, deconnecter } = useSession()
   const { pathname } = useLocation()
   const [menu, setMenu] = useState(false)
-  useEffect(() => { setMenu(false); window.scrollTo(0, 0) }, [pathname])
+  const page = PAGES[pathname]
+  useEffect(() => {
+    setMenu(false)
+    window.scrollTo(0, 0)
+    document.title = page ? `${page} | JPO MMI` : 'JPO MMI | Université Gustave Eiffel'
+  }, [pathname, page])
 
   const liens = [['/formation', 'Formation'], ['/programme', 'Programme'], ['/visite', 'Visite 3D']]
   if (utilisateur?.role === 'VISITEUR') liens.push(['/itineraire', 'Mon itinéraire'], ['/avis', 'Mon avis'])
@@ -44,6 +82,8 @@ export default function App() {
             : <><NavLink to="/connexion">Se connecter</NavLink><Link className="bouton petit" to="/inscription">S'inscrire</Link></>}
         </nav>
       </header>
+      <Annonce />
+      {page && <nav className="ariane" aria-label="Fil d'Ariane"><Link to="/">Accueil</Link> <span aria-hidden="true">›</span> <span aria-current="page">{page}</span></nav>}
       <main>
         <Routes>
           <Route path="/" element={<Accueil />} />
@@ -62,6 +102,7 @@ export default function App() {
       </main>
       <footer>
         <span>Département MMI, Université Gustave Eiffel</span>
+        <a href="https://www.univ-gustave-eiffel.fr/plans-dacces" target="_blank" rel="noreferrer">Plan d'accès</a>
         <Link to="/qr-code">QR code</Link>
         <Link to="/donnees">Vos données</Link>
       </footer>

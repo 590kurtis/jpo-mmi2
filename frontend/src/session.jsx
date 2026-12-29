@@ -8,10 +8,10 @@ export function SessionProvider({ children }) {
   const [utilisateur, setUtilisateur] = useState(null)
   const [pret, setPret] = useState(false)
 
+  const actualiser = () => api.lire('/auth/moi').then(setUtilisateur).catch(() => {})
+
   // Au chargement, on demande au serveur si une session est déjà ouverte.
-  useEffect(() => {
-    api.lire('/auth/moi').then(setUtilisateur).catch(() => {}).finally(() => setPret(true))
-  }, [])
+  useEffect(() => { actualiser().finally(() => setPret(true)) }, [])
 
   async function deconnecter() {
     await api.creer('/auth/deconnexion')
@@ -19,7 +19,7 @@ export function SessionProvider({ children }) {
   }
 
   return (
-    <SessionContext.Provider value={{ utilisateur, setUtilisateur, deconnecter, pret }}>
+    <SessionContext.Provider value={{ utilisateur, setUtilisateur, actualiser, deconnecter, pret }}>
       {children}
     </SessionContext.Provider>
   )

@@ -41,7 +41,7 @@ export function Inscription() {
     const { accord, ...saisie } = lireFormulaire(e)
     try {
       setUtilisateur(await api.creer('/auth/inscription', { ...saisie, distanceKm: Number(saisie.distanceKm) }))
-      aller('/programme')
+      aller('/programme', { state: { bienvenue: true } })
     } catch (err) { setErreur(err.message) }
   }
 

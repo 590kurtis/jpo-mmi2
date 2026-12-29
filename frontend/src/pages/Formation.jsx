@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useDonnees } from '../outils.jsx'
 
 const COMPETENCES = [
@@ -18,8 +19,20 @@ export default function Formation() {
       <dl className="competences">
         {COMPETENCES.map(([nom, texte]) => <div key={nom}><dt>{nom}</dt><dd>{texte}</dd></div>)}
       </dl>
+      <h2>Parcours</h2>
+      <dl className="competences">
+        <div><dt>Développement web et dispositifs interactifs</dt><dd>Sites, applications et installations interactives. À Champs-sur-Marne et à Meaux.</dd></div>
+        <div><dt>Création numérique</dt><dd>Design graphique, audiovisuel et production interactive. À Champs-sur-Marne.</dd></div>
+      </dl>
       <h2>Les locaux</h2>
-      <p>Salles informatiques, studio audiovisuel, salle de création : retrouvez-les le jour J ou dans la visite 3D.</p>
+      <ul>
+        <li>Salles informatiques PC et Mac, à Champs-sur-Marne</li>
+        <li>Studio audiovisuel</li>
+        <li>Salle de réalité virtuelle et augmentée, à Meaux</li>
+      </ul>
+      <p>Retrouvez les espaces du département dans la <Link to="/visite">visite 3D</Link>.</p>
+      <h2>Et après ?</h2>
+      <p>Les diplômés peuvent travailler dès la fin du BUT (développement web, design, audiovisuel, communication, gestion de projet) ou continuer en master, en école multimédia ou en école d'ingénieurs.</p>
       <h2>Documents</h2>
       {ressources?.length
         ? <ul>{ressources.map((r) => <li key={r.id}><a href={r.url} target="_blank" rel="noreferrer">{r.titre}</a> ({r.type})</li>)}</ul>

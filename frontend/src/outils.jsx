@@ -7,15 +7,23 @@ export const jour = (date) => new Date(date).toLocaleDateString('fr-FR', { weekd
 export const BACS = ['Général', 'STI2D', 'STD2A', 'STMG', 'Autre technologique', 'Professionnel', 'Autre']
 export const TRANSPORTS = ['Train', 'Bus', 'Voiture', 'Vélo', 'À pied', 'Autre']
 
-/** Charge des données depuis l'API ; recharger() relance la requête après une modification. */
-export function useDonnees(chemin) {
+/**
+ * Charge des données depuis l'API ; recharger() relance la requête après une modification.
+ * Avec intervalle (en secondes), les données se mettent à jour toutes seules.
+ */
+export function useDonnees(chemin, intervalle) {
   const [donnees, setDonnees] = useState(null)
   const [erreur, setErreur] = useState('')
   const recharger = useCallback(
     () => api.lire(chemin).then((d) => { setDonnees(d); setErreur('') }).catch((e) => setErreur(e.message)),
     [chemin],
   )
-  useEffect(() => { recharger() }, [recharger])
+  useEffect(() => {
+    recharger()
+    if (!intervalle) return
+    const minuteur = setInterval(recharger, intervalle * 1000)
+    return () => clearInterval(minuteur) // arrête le minuteur quand on quitte la page
+  }, [recharger, intervalle])
   return { donnees, erreur, recharger }
 }
 
