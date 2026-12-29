@@ -158,11 +158,11 @@ CREATE TABLE `users` (
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
-INSERT INTO `evenements` (`id`, `debut`, `description`, `fin`, `lieu`, `places`, `titre`) VALUES (1,'2027-02-06 10:00:00.000000','Le BUT MMI en trois ans : parcours, projets et débouchés.','2027-02-06 10:45:00.000000','Amphithéâtre',120,'Présentation de la formation'),
-(2,'2027-02-06 11:00:00.000000','Créez votre première page avec des étudiants.','2027-02-06 12:00:00.000000','Salle informatique',20,'Atelier développement web'),
-(3,'2027-02-06 11:30:00.000000','Plateau, régie et montage.','2027-02-06 12:00:00.000000','Studio',15,'Visite du studio audiovisuel'),
-(4,'2027-02-06 14:00:00.000000','De l\'idée à l\'affiche, en une heure.','2027-02-06 15:00:00.000000','Salle de création',20,'Atelier création graphique'),
-(5,'2027-02-06 15:30:00.000000','Posez toutes vos questions sur la vie en MMI.','2027-02-06 16:30:00.000000','Hall',50,'Rencontre avec les étudiants');
+INSERT INTO `evenements` (`id`, `debut`, `description`, `fin`, `lieu`, `places`, `titre`) VALUES (1,'2027-01-30 10:00:00.000000','Le BUT MMI en trois ans : parcours, projets et débouchés.','2027-01-30 10:45:00.000000','Amphithéâtre',120,'Présentation de la formation'),
+(2,'2027-01-30 11:00:00.000000','Créez votre première page avec des étudiants.','2027-01-30 12:00:00.000000','Salle informatique',20,'Atelier développement web'),
+(3,'2027-01-30 11:30:00.000000','Plateau, régie et montage.','2027-01-30 12:00:00.000000','Studio',15,'Visite du studio audiovisuel'),
+(4,'2027-01-30 14:00:00.000000','De l\'idée à l\'affiche, en une heure.','2027-01-30 15:00:00.000000','Salle de création',20,'Atelier création graphique'),
+(5,'2027-01-30 15:30:00.000000','Posez toutes vos questions sur la vie en MMI.','2027-01-30 16:30:00.000000','Hall',50,'Rencontre avec les étudiants');
 
 INSERT INTO `questions` (`id`, `intitule`) VALUES (1,'Comment avez-vous connu la JPO ?'),
 (2,'La visite vous a-t-elle été utile ?'),

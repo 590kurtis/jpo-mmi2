@@ -59,7 +59,7 @@ Réponds honnêtement, et montre que tu maîtrises le code : modifie une règle 
 
 ## Trois exercices avant l'oral
 
-1. Change `--principal` dans `style.css`, puis lance `npm run build`.
+1. Change `--action` dans `style.css`, puis lance `npm run build`.
 2. Ajoute un transport dans la liste `TRANSPORTS` de `outils.jsx`.
 3. Ajoute une question au QCM dans `DonneesInitiales.java` (supprime `backend/data` pour la voir).
 
