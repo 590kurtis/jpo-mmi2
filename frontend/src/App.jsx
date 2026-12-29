@@ -35,7 +35,7 @@ export default function App() {
   return (
     <>
       <header className="entete">
-        <Link to="/" className="logo">JPO <b>MMI</b></Link>
+        <Link to="/" className="logo"><img src="/images/logo-universite.png" alt="Université Gustave Eiffel" width="720" height="149" /><span>JPO <b>MMI</b></span></Link>
         <button className="menu-bouton" aria-expanded={menu} onClick={() => setMenu(!menu)}>Menu</button>
         <nav className={menu ? 'ouvert' : ''} aria-label="Navigation principale">
           {liens.map(([vers, texte]) => <NavLink key={vers} to={vers}>{texte}</NavLink>)}
