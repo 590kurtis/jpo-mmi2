@@ -21,6 +21,7 @@ classDiagram
     String typeBac
     int distanceKm
     String transport
+    boolean confirme
     boolean present
     LocalDateTime dateInscription
   }
@@ -41,6 +42,11 @@ classDiagram
     String titre
     String type
     String url
+  }
+  class Annonce {
+    Long id
+    String texte
+    LocalDateTime date
   }
   class Question {
     Long id
@@ -81,6 +87,8 @@ classDiagram
 | Distance | entre 0 et 20 000 km |
 | Événement | la fin est après le début, au moins 1 place |
 | Inscription | une seule par participant et par événement, places limitées, pas de chevauchement d'horaires |
-| Réponse au QCM | une seule par participant et par question |
-| Note d'un commentaire | entre 1 et 5 |
+| Réponse au QCM | une seule par participant et par question, à partir du jour de la JPO |
+| Commentaire | un seul par participant et par événement, une fois l'événement commencé, note entre 1 et 5 |
+| Question du QCM | entre 2 et 8 réponses possibles, non modifiable dès qu'un visiteur a répondu |
+| Connexion | 5 erreurs maximum, puis 5 minutes d'attente |
 | Ressource | adresse commençant par `http://` ou `https://` |
