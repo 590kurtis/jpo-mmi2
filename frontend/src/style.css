@@ -53,9 +53,11 @@ nav.ariane a { color: inherit; text-decoration: underline; }
 .hero h1 { font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1.04; max-width: 14ch; margin: 0 auto .4em; }
 .hero p { font-size: 1.1875rem; margin: 0 auto; max-width: 44ch; }
 .hero .actions { justify-content: center; margin-top: 1.75rem; }
-.bandeau { display: grid; grid-template-columns: 1fr 3.2fr 1fr; gap: .75rem; max-width: 80rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem); }
+.bandeau { display: grid; grid-template-columns: 1.3fr 2.8fr 1.3fr; gap: .75rem; max-width: 80rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem); }
 .bandeau figure { margin: 0; position: relative; height: clamp(20rem, 40vw, 32rem); border-radius: 22px; overflow: hidden; background: var(--encre); }
 .bandeau img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bandeau .entiere img { position: absolute; inset: 0; object-fit: contain; }
+.bandeau .entiere .fond { object-fit: cover; filter: blur(20px) brightness(.8); transform: scale(1.2); }
 .bandeau figcaption { position: absolute; left: 1rem; top: 1rem; padding: .4rem 1.1rem; border-radius: 99px; background: #fff; color: var(--encre); font-weight: 500; }
 .bandeau figcaption::first-letter { text-transform: uppercase; }
 .carte { position: absolute; right: 1.25rem; bottom: 1.25rem; width: min(19rem, calc(100% - 2.5rem)); padding: .6rem; border-radius: 18px; background: rgb(255 255 255 / .35); backdrop-filter: blur(10px); }

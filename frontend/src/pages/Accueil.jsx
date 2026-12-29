@@ -17,6 +17,16 @@ const FONCTIONS = [
   ['/avis', 'Votre avis', 'Quelques questions pour améliorer la prochaine journée.', 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5'],
 ]
 
+// Image affichée en entier, sur un fond flou tiré de la même image pour remplir le cadre
+function ImageEntiere({ src, alt }) {
+  return (
+    <figure className="entiere">
+      <img className="fond" src={src} alt="" aria-hidden="true" />
+      <img src={src} alt={alt} />
+    </figure>
+  )
+}
+
 export default function Accueil() {
   const { utilisateur } = useSession()
   const { donnees: evenements } = useDonnees('/evenements')
@@ -35,11 +45,10 @@ export default function Accueil() {
         </div>
       </section>
 
-      {/* Images provisoires, à remplacer dans frontend/public/images par des photos ou des rendus de la 3D */}
       <div className="bandeau">
-        <figure><img src="/images/studio.svg" alt="Illustration du studio audiovisuel" /></figure>
+        <ImageEntiere src="/images/iut-batiment.jpg" alt="Façade de l'IUT de Marne-la-Vallée, site de Meaux" />
         <figure>
-          <img src="/images/salle-informatique.svg" alt="Illustration d'une salle informatique" />
+          <img src="/images/amphi-presentation.jpg" alt="Présentation de la formation dans un amphithéâtre de l'IUT" />
           {premier && <figcaption>{jour(premier.debut)}</figcaption>}
           {premier && (
             <div className="carte">
@@ -47,7 +56,7 @@ export default function Accueil() {
             </div>
           )}
         </figure>
-        <figure><img src="/images/creation.svg" alt="Illustration d'une affiche en cours de création" /></figure>
+        <ImageEntiere src="/images/affiche-but-mmi.jpg" alt="Affiche du BUT MMI : création numérique, vidéo, design et développement web" />
       </div>
 
       <section className="page centre">
